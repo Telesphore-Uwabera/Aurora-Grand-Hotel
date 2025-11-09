@@ -37,7 +37,7 @@ export function RoomCard({
           ))}
         </ul>
         <div className="mt-4">
-          <Link to="/#booking" className="inline-flex items-center rounded-xl border px-4 py-2 text-sm hover:bg-muted transition">Reserve</Link>
+          <Link to="/booking" className="inline-flex items-center rounded-xl border px-4 py-2 text-sm hover:bg-muted transition">Reserve</Link>
         </div>
       </div>
     </motion.article>
