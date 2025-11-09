@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import { BookingBar } from "@/components/BookingBar";
 import { RoomCard } from "@/components/RoomCard";
 
@@ -30,8 +31,8 @@ export default function Index() {
                 Experience timeless elegance and contemporary comfort. High quality visuals, fast performance, and a seamless booking experience.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a href="#booking" className="inline-flex items-center rounded-full bg-primary px-5 py-3 text-primary-foreground font-semibold hover:opacity-90">Book Now</a>
-                <a href="#rooms" className="inline-flex items-center rounded-full border border-white/30 px-5 py-3 text-white hover:bg-white/10">Explore Rooms</a>
+                <Link to="/#booking" className="inline-flex items-center rounded-full bg-primary px-5 py-3 text-primary-foreground font-semibold hover:opacity-90">Book Now</Link>
+                <Link to="/#rooms" className="inline-flex items-center rounded-full border border-white/30 px-5 py-3 text-white hover:bg-white/10">Explore Rooms</Link>
               </div>
             </div>
           </div>
