@@ -16,13 +16,10 @@ export function BookingBar({ className }: { className?: string }) {
   };
 
   return (
-    <motion.form
+    <form
       onSubmit={submit}
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45 }}
       className={cn(
-        "grid w-full gap-3 rounded-2xl border bg-card/70 p-4 backdrop-blur md:grid-cols-5 md:items-end",
+        "grid w-full gap-3 rounded-2xl border bg-card/70 p-4 backdrop-blur md:grid-cols-5 md:items-end reveal",
         className,
       )}
     >
@@ -92,6 +89,6 @@ export function BookingBar({ className }: { className?: string }) {
       >
         Book Now
       </button>
-    </motion.form>
+    </form>
   );
 }
