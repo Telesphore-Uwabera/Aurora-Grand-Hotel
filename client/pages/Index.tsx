@@ -27,38 +27,15 @@ export default function Index() {
 
         <div className="relative">
           <div className="container grid min-h-[70vh] items-end pb-8 md:min-h-[78vh]">
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="max-w-2xl text-white"
-            >
-              <p className="text-sm uppercase tracking-[0.25em] text-white/80">
-                City • Luxury • Comfort
-              </p>
-              <h1 className="font-serif text-4xl leading-tight md:text-6xl">
-                Aurora Grand Hotel
-              </h1>
-              <p className="mt-3 text-white/85 md:text-lg">
-                Experience timeless elegance and contemporary comfort. High
-                quality visuals, fast performance, and a seamless booking
-                experience.
-              </p>
+            <div className="max-w-2xl text-white reveal">
+              <p className="text-sm uppercase tracking-[0.25em] text-white/80">City • Luxury • Comfort</p>
+              <h1 className="font-serif text-4xl leading-tight md:text-6xl">Aurora Grand Hotel</h1>
+              <p className="mt-3 text-white/85 md:text-lg">Experience timeless elegance and contemporary comfort. High quality visuals, fast performance, and a seamless booking experience.</p>
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Link
-                  to="/booking"
-                  className="inline-flex items-center rounded-full bg-primary px-5 py-3 text-primary-foreground font-semibold hover:opacity-90"
-                >
-                  Book Now
-                </Link>
-                <Link
-                  to="/rooms"
-                  className="inline-flex items-center rounded-full border border-white/30 px-5 py-3 text-white hover:bg-white/10"
-                >
-                  Explore Rooms
-                </Link>
+                <Link to="/booking" className="inline-flex items-center rounded-full bg-primary px-5 py-3 text-primary-foreground font-semibold hover:opacity-90">Book Now</Link>
+                <Link to="/rooms" className="inline-flex items-center rounded-full border border-white/30 px-5 py-3 text-white hover:bg-white/10">Explore Rooms</Link>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
 
