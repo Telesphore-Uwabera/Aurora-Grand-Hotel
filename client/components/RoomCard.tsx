@@ -1,7 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Link } from "react-router-dom";
 import ImageWithFallback from "@/components/ImageWithFallback";
-import { motion } from "framer-motion";
 
 export function RoomCard({
   image,
