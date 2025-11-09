@@ -56,9 +56,9 @@ export default function Index() {
         </div>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <RoomCard image="/placeholder.svg" title="Deluxe King Room" price="$189" features={["King bed", "Rainfall shower", "City view", '55" 4K TV']} />
-          <RoomCard image="/placeholder.svg" title="Signature Suite" price="$299" features={["Separate lounge", "Free minibar", "Soaking tub", "Corner skyline view"]} />
-          <RoomCard image="/placeholder.svg" title="Superior Twin" price="$169" features={["Two twin beds", "Workspace", "Walk-in shower", "Streaming-ready TV"]} />
+          <RoomCard image="https://images.unsplash.com/photo-1501117716987-c8e2a3a67cc1?q=80&w=1935&auto=format&fit=crop" title="Deluxe King Room" price="$189" features={["King bed", "Rainfall shower", "City view", '55" 4K TV']} />
+          <RoomCard image="https://images.unsplash.com/photo-1505692794403-34d4982efd9c?q=80&w=2070&auto=format&fit=crop" title="Signature Suite" price="$299" features={["Separate lounge", "Free minibar", "Soaking tub", "Corner skyline view"]} />
+          <RoomCard image="https://images.unsplash.com/photo-1551882547-ffb8f7b9d2a0?q=80&w=2070&auto=format&fit=crop" title="Superior Twin" price="$169" features={["Two twin beds", "Workspace", "Walk-in shower", "Streaming-ready TV"]} />
         </div>
       </motion.section>
 
