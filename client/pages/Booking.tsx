@@ -9,13 +9,7 @@ export default function Booking() {
   return (
     <div className="pt-20">
       <div className="container py-12">
-        <motion.h1
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="font-serif text-3xl"
-        >
-          Make a Reservation
-        </motion.h1>
+        <h1 className="font-serif text-3xl reveal">Make a Reservation</h1>
         <p className="mt-2 text-muted-foreground max-w-xl">
           Select dates, guests, and any promo codes. Our secure booking engine
           will guide you through the process.
