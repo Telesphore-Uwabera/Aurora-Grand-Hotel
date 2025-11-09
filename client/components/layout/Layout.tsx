@@ -47,18 +47,18 @@ export default function Layout() {
 
           <nav className="hidden md:flex items-center gap-6 text-sm">
             <div className="relative group">
-              <Link to="/#rooms" className="hover:text-primary">Rooms</Link>
+              <Link to="/rooms" className={cn("hover:text-primary", location.pathname === "/rooms" ? "text-primary font-semibold" : "")}>Rooms</Link>
               <div className="absolute left-0 top-full mt-2 hidden w-48 rounded-lg border bg-card p-3 group-hover:block">
-                <Link to="/#rooms" className="block py-1 text-sm hover:text-primary">Deluxe King</Link>
-                <Link to="/#rooms" className="block py-1 text-sm hover:text-primary">Signature Suite</Link>
-                <Link to="/#rooms" className="block py-1 text-sm hover:text-primary">Superior Twin</Link>
+                <Link to="/rooms" className="block py-1 text-sm hover:text-primary">Deluxe King</Link>
+                <Link to="/rooms" className="block py-1 text-sm hover:text-primary">Signature Suite</Link>
+                <Link to="/rooms" className="block py-1 text-sm hover:text-primary">Superior Twin</Link>
               </div>
             </div>
 
-            <Link to="/#amenities" className="hover:text-primary">Amenities</Link>
-            <Link to="/#reviews" className="hover:text-primary">Reviews</Link>
+            <Link to="/amenities" className={cn("hover:text-primary", location.pathname === "/amenities" ? "text-primary font-semibold" : "")}>Amenities</Link>
+            <Link to="/reviews" className={cn("hover:text-primary", location.pathname === "/reviews" ? "text-primary font-semibold" : "")}>Reviews</Link>
             <Link to="/#offers" className="hover:text-primary">Offers</Link>
-            <Link to="/#contact" className="hover:text-primary">Contact</Link>
+            <Link to="/contact" className={cn("hover:text-primary", location.pathname === "/contact" ? "text-primary font-semibold" : "")}>Contact</Link>
           </nav>
 
           <div className="flex items-center gap-2">
