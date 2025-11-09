@@ -16,16 +16,7 @@ export function RoomCard({
   className?: string;
 }) {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 8 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45 }}
-      className={cn(
-        "overflow-hidden rounded-2xl border bg-card shadow-sm hover:shadow-md transition-shadow",
-        className,
-      )}
-    >
+    <article className={cn("reveal overflow-hidden rounded-2xl border bg-card shadow-sm hover:shadow-md transition-shadow", className)}>
       <div className="relative aspect-[4/3]">
         <ImageWithFallback
           src={image}
@@ -53,6 +44,6 @@ export function RoomCard({
           </Link>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }
