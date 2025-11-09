@@ -16,7 +16,12 @@ export function RoomCard({
   className?: string;
 }) {
   return (
-    <article className={cn("reveal overflow-hidden rounded-2xl border bg-card shadow-sm hover:shadow-md transition-shadow", className)}>
+    <article
+      className={cn(
+        "reveal overflow-hidden rounded-2xl border bg-card shadow-sm hover:shadow-md transition-shadow",
+        className,
+      )}
+    >
       <div className="relative aspect-[4/3]">
         <ImageWithFallback
           src={image}

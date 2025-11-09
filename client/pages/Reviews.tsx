@@ -18,8 +18,10 @@ import { useEffect } from "react";
 
 export default function Reviews() {
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll('.reveal')) as HTMLElement[];
-    els.forEach((el, i) => setTimeout(() => el.classList.add('show'), i * 60));
+    const els = Array.from(
+      document.querySelectorAll(".reveal"),
+    ) as HTMLElement[];
+    els.forEach((el, i) => setTimeout(() => el.classList.add("show"), i * 60));
   }, []);
 
   return (
@@ -33,9 +35,16 @@ export default function Reviews() {
 
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {reviews.map((r) => (
-            <figure key={r.author} className="rounded-2xl border bg-card p-6 hover:-translate-y-1 transform transition-transform">
-              <blockquote className="text-sm leading-relaxed">“{r.text}”</blockquote>
-              <figcaption className="mt-4 text-xs text-muted-foreground">— {r.author}</figcaption>
+            <figure
+              key={r.author}
+              className="rounded-2xl border bg-card p-6 hover:-translate-y-1 transform transition-transform"
+            >
+              <blockquote className="text-sm leading-relaxed">
+                “{r.text}”
+              </blockquote>
+              <figcaption className="mt-4 text-xs text-muted-foreground">
+                — {r.author}
+              </figcaption>
             </figure>
           ))}
         </div>

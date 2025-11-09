@@ -3,8 +3,10 @@ import { useEffect } from "react";
 
 export default function Booking() {
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll('.reveal')) as HTMLElement[];
-    els.forEach((el, i) => setTimeout(() => el.classList.add('show'), i * 60));
+    const els = Array.from(
+      document.querySelectorAll(".reveal"),
+    ) as HTMLElement[];
+    els.forEach((el, i) => setTimeout(() => el.classList.add("show"), i * 60));
   }, []);
   return (
     <div className="pt-20">

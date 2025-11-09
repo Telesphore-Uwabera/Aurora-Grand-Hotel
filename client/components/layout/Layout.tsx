@@ -46,43 +46,132 @@ export default function Layout() {
               <div className="hidden lg:inline">🕘 24/7 Reception</div>
             </div>
             <div className="flex items-center gap-3">
-              <Link to="/contact" className="hover:text-primary">Contact</Link>
-              <Link to="/booking" className="hover:text-primary">Book</Link>
-              <Link to="/reviews" className="hover:text-primary">Reviews</Link>
+              <Link to="/contact" className="hover:text-primary">
+                Contact
+              </Link>
+              <Link to="/booking" className="hover:text-primary">
+                Book
+              </Link>
+              <Link to="/reviews" className="hover:text-primary">
+                Reviews
+              </Link>
             </div>
           </div>
 
           {/* Main header row */}
           <div className="flex items-center justify-between py-3">
             <Link to="/" className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-primary grid place-items-center text-primary-foreground font-bold">A</div>
+              <div className="h-9 w-9 rounded-full bg-primary grid place-items-center text-primary-foreground font-bold">
+                A
+              </div>
               <div className="flex flex-col leading-tight">
                 <span className="font-serif text-lg">Aurora Grand</span>
-                <small className="text-xs text-muted-foreground">Luxury Hotel</small>
+                <small className="text-xs text-muted-foreground">
+                  Luxury Hotel
+                </small>
               </div>
             </Link>
 
             <nav className="hidden md:flex items-center gap-6 text-sm">
               <div className="relative group">
-                <Link to="/rooms" className={cn("hover:text-primary", location.pathname === "/rooms" ? "text-primary font-semibold" : "")}>Rooms</Link>
+                <Link
+                  to="/rooms"
+                  className={cn(
+                    "hover:text-primary",
+                    location.pathname === "/rooms"
+                      ? "text-primary font-semibold"
+                      : "",
+                  )}
+                >
+                  Rooms
+                </Link>
                 <div className="absolute left-0 top-full mt-2 hidden w-48 rounded-lg border bg-card p-3 group-hover:block">
-                  <Link to="/rooms" className="block py-1 text-sm hover:text-primary">Deluxe King</Link>
-                  <Link to="/rooms" className="block py-1 text-sm hover:text-primary">Signature Suite</Link>
-                  <Link to="/rooms" className="block py-1 text-sm hover:text-primary">Superior Twin</Link>
+                  <Link
+                    to="/rooms"
+                    className="block py-1 text-sm hover:text-primary"
+                  >
+                    Deluxe King
+                  </Link>
+                  <Link
+                    to="/rooms"
+                    className="block py-1 text-sm hover:text-primary"
+                  >
+                    Signature Suite
+                  </Link>
+                  <Link
+                    to="/rooms"
+                    className="block py-1 text-sm hover:text-primary"
+                  >
+                    Superior Twin
+                  </Link>
                 </div>
               </div>
 
-              <Link to="/amenities" className={cn("hover:text-primary", location.pathname === "/amenities" ? "text-primary font-semibold" : "")}>Amenities</Link>
-              <Link to="/reviews" className={cn("hover:text-primary", location.pathname === "/reviews" ? "text-primary font-semibold" : "")}>Reviews</Link>
-              <Link to="/offers" className="hover:text-primary">Offers</Link>
-              <Link to="/contact" className={cn("hover:text-primary", location.pathname === "/contact" ? "text-primary font-semibold" : "")}>Contact</Link>
+              <Link
+                to="/amenities"
+                className={cn(
+                  "hover:text-primary",
+                  location.pathname === "/amenities"
+                    ? "text-primary font-semibold"
+                    : "",
+                )}
+              >
+                Amenities
+              </Link>
+              <Link
+                to="/reviews"
+                className={cn(
+                  "hover:text-primary",
+                  location.pathname === "/reviews"
+                    ? "text-primary font-semibold"
+                    : "",
+                )}
+              >
+                Reviews
+              </Link>
+              <Link to="/offers" className="hover:text-primary">
+                Offers
+              </Link>
+              <Link
+                to="/contact"
+                className={cn(
+                  "hover:text-primary",
+                  location.pathname === "/contact"
+                    ? "text-primary font-semibold"
+                    : "",
+                )}
+              >
+                Contact
+              </Link>
             </nav>
 
             <div className="flex items-center gap-2">
-              <Link to="/booking" className="hidden md:inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-primary-foreground hover:opacity-90 transition">Book Now</Link>
-              <button aria-label="Toggle menu" onClick={() => setOpen((s) => !s)} className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border bg-card">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={open ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+              <Link
+                to="/booking"
+                className="hidden md:inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-primary-foreground hover:opacity-90 transition"
+              >
+                Book Now
+              </Link>
+              <button
+                aria-label="Toggle menu"
+                onClick={() => setOpen((s) => !s)}
+                className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border bg-card"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d={
+                      open ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"
+                    }
+                  />
                 </svg>
               </button>
             </div>
@@ -90,17 +179,30 @@ export default function Layout() {
         </div>
 
         {open && (
-            <div className="md:hidden border-t bg-card transition-all duration-200">
-              <div className="container py-4">
-                <div className="flex flex-col gap-3 text-sm">
-                  <Link to="/rooms" className="block">Rooms</Link>
-                  <Link to="/amenities" className="block">Amenities</Link>
-                  <Link to="/reviews" className="block">Reviews</Link>
-                  <Link to="/contact" className="block">Contact</Link>
-                  <Link to="/booking" className="mt-2 inline-flex w-max items-center rounded-full bg-primary px-4 py-2 text-primary-foreground">Book Now</Link>
-                </div>
+          <div className="md:hidden border-t bg-card transition-all duration-200">
+            <div className="container py-4">
+              <div className="flex flex-col gap-3 text-sm">
+                <Link to="/rooms" className="block">
+                  Rooms
+                </Link>
+                <Link to="/amenities" className="block">
+                  Amenities
+                </Link>
+                <Link to="/reviews" className="block">
+                  Reviews
+                </Link>
+                <Link to="/contact" className="block">
+                  Contact
+                </Link>
+                <Link
+                  to="/booking"
+                  className="mt-2 inline-flex w-max items-center rounded-full bg-primary px-4 py-2 text-primary-foreground"
+                >
+                  Book Now
+                </Link>
               </div>
             </div>
+          </div>
         )}
       </header>
 
@@ -193,19 +295,29 @@ export default function Layout() {
             <h4 className="font-semibold mb-3">Quick Links</h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link to="/contact" className="hover:text-primary">Contact & Location</Link>
+                <Link to="/contact" className="hover:text-primary">
+                  Contact & Location
+                </Link>
               </li>
               <li>
-                <Link to="/reviews" className="hover:text-primary">Guest Reviews</Link>
+                <Link to="/reviews" className="hover:text-primary">
+                  Guest Reviews
+                </Link>
               </li>
               <li>
-                <Link to="/booking" className="hover:text-primary">Booking</Link>
+                <Link to="/booking" className="hover:text-primary">
+                  Booking
+                </Link>
               </li>
               <li>
-                <Link to="/" className="hover:text-primary">Gift Cards</Link>
+                <Link to="/" className="hover:text-primary">
+                  Gift Cards
+                </Link>
               </li>
               <li>
-                <Link to="/" className="hover:text-primary">Careers</Link>
+                <Link to="/" className="hover:text-primary">
+                  Careers
+                </Link>
               </li>
             </ul>
           </div>
