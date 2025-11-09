@@ -67,7 +67,7 @@ export default function Rooms() {
           </div>
         </div>
 
-        <motion.div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 reveal">
           {rooms.map((r) => (
             <RoomCard
               key={r.title}
@@ -77,7 +77,7 @@ export default function Rooms() {
               features={r.features}
             />
           ))}
-        </motion.div>
+        </div>
       </div>
     </div>
   );
