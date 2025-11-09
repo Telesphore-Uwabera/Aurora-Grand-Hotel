@@ -105,7 +105,7 @@ export default function Index() {
             {[{ title: "Stay 3, Pay 2", desc: "Complimentary night on us.", tag: "Limited" }, { title: "Romance Package", desc: "Champagne, flowers, late checkout.", tag: "Popular" }, { title: "Advance Purchase -20%", desc: "Book early and save.", tag: "Save" }].map((o) => (
               <motion.div key={o.title} className="overflow-hidden rounded-2xl border bg-card" whileHover={{ scale: 1.02 }} transition={{ duration: 0.18 }}>
                 <div className="relative aspect-[16/9]">
-                  <ImageWithFallback src="/placeholder.svg" alt={o.title} className="h-full w-full object-cover" />
+                  <ImageWithFallback src="https://images.unsplash.com/photo-1501117716987-c8e2a3a67cc1?q=80&w=1935&auto=format&fit=crop" alt={o.title} className="h-full w-full object-cover" />
                   <div className="absolute left-3 top-3 rounded-full bg-background/80 px-3 py-1 text-xs font-medium">{o.tag}</div>
                 </div>
                 <div className="p-5">
