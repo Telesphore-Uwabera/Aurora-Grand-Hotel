@@ -32,4 +32,12 @@ const App = () => (
   </QueryClientProvider>
 );
 
-createRoot(document.getElementById("root")!).render(<App />);
+// Ensure we only create a single root (prevents double mount during HMR)
+const container = document.getElementById("root");
+if (container) {
+  const anyWindow = window as any;
+  if (!anyWindow.__REACT_ROOT__) {
+    anyWindow.__REACT_ROOT__ = createRoot(container);
+  }
+  anyWindow.__REACT_ROOT__.render(<App />);
+}
