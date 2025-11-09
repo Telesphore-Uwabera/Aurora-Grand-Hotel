@@ -112,7 +112,7 @@ export default function Index() {
                   <h3 className="font-semibold">{o.title}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{o.desc}</p>
                   <div className="mt-4">
-                    <Link to="#booking" className="inline-flex items-center rounded-xl bg-primary px-4 py-2 text-sm text-primary-foreground hover:opacity-90">Claim Offer</Link>
+                    <Link to="/booking" className="inline-flex items-center rounded-xl bg-primary px-4 py-2 text-sm text-primary-foreground hover:opacity-90">Claim Offer</Link>
                   </div>
                 </div>
               </motion.div>
