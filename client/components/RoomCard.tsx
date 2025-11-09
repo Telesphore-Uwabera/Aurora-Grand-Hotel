@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Link } from "react-router-dom";
 
 export function RoomCard({
   image,
@@ -30,7 +31,7 @@ export function RoomCard({
           ))}
         </ul>
         <div className="mt-4">
-          <a href="#booking" className="inline-flex items-center rounded-xl border px-4 py-2 text-sm hover:bg-muted">Reserve</a>
+          <Link to="/#booking" className="inline-flex items-center rounded-xl border px-4 py-2 text-sm hover:bg-muted">Reserve</Link>
         </div>
       </div>
     </div>
