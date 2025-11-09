@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
 
 export function BookingBar({ className }: { className?: string }) {
   const today = new Date().toISOString().split("T")[0];
@@ -16,8 +17,11 @@ export function BookingBar({ className }: { className?: string }) {
   };
 
   return (
-    <form
+    <motion.form
       onSubmit={submit}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45 }}
       className={cn(
         "grid w-full gap-3 rounded-2xl border bg-card/70 p-4 backdrop-blur md:grid-cols-5 md:items-end",
         className,
@@ -29,6 +33,7 @@ export function BookingBar({ className }: { className?: string }) {
         </label>
         <input
           id="checkIn"
+          aria-label="Check-in date"
           type="date"
           value={checkIn}
           onChange={(e) => setCheckIn(e.target.value)}
@@ -42,6 +47,7 @@ export function BookingBar({ className }: { className?: string }) {
         </label>
         <input
           id="checkOut"
+          aria-label="Check-out date"
           type="date"
           value={checkOut}
           onChange={(e) => setCheckOut(e.target.value)}
@@ -55,6 +61,7 @@ export function BookingBar({ className }: { className?: string }) {
         </label>
         <select
           id="guests"
+          aria-label="Number of guests"
           value={guests}
           onChange={(e) => setGuests(Number(e.target.value))}
           className="h-12 rounded-xl border bg-background px-3 outline-none focus:ring-2 focus:ring-primary"
@@ -72,6 +79,7 @@ export function BookingBar({ className }: { className?: string }) {
         </label>
         <input
           id="promo"
+          aria-label="Promo code"
           type="text"
           placeholder="Optional"
           value={promo}
@@ -85,6 +93,6 @@ export function BookingBar({ className }: { className?: string }) {
       >
         Book Now
       </button>
-    </form>
+    </motion.form>
   );
 }
