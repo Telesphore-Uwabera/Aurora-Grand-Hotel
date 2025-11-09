@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
 
 export function BookingBar({ className }: { className?: string }) {
   const today = new Date().toISOString().split("T")[0];
