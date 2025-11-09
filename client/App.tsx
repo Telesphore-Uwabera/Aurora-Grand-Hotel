@@ -10,6 +10,11 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Layout from "@/components/layout/Layout";
 import Admin from "./pages/Admin";
+import Rooms from "./pages/Rooms";
+import Amenities from "./pages/Amenities";
+import Contact from "./pages/Contact";
+import Booking from "./pages/Booking";
+import Reviews from "./pages/Reviews";
 
 const queryClient = new QueryClient();
 
