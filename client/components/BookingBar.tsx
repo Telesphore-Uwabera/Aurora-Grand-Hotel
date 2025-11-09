@@ -20,11 +20,13 @@ export function BookingBar({ className }: { className?: string }) {
       onSubmit={submit}
       className={cn(
         "grid w-full gap-3 rounded-2xl border bg-card/70 p-4 backdrop-blur md:grid-cols-5 md:items-end",
-        className
+        className,
       )}
     >
       <div className="grid gap-1">
-        <label className="text-xs text-muted-foreground" htmlFor="checkIn">Check-in</label>
+        <label className="text-xs text-muted-foreground" htmlFor="checkIn">
+          Check-in
+        </label>
         <input
           id="checkIn"
           type="date"
@@ -35,7 +37,9 @@ export function BookingBar({ className }: { className?: string }) {
         />
       </div>
       <div className="grid gap-1">
-        <label className="text-xs text-muted-foreground" htmlFor="checkOut">Check-out</label>
+        <label className="text-xs text-muted-foreground" htmlFor="checkOut">
+          Check-out
+        </label>
         <input
           id="checkOut"
           type="date"
@@ -46,7 +50,9 @@ export function BookingBar({ className }: { className?: string }) {
         />
       </div>
       <div className="grid gap-1">
-        <label className="text-xs text-muted-foreground" htmlFor="guests">Guests</label>
+        <label className="text-xs text-muted-foreground" htmlFor="guests">
+          Guests
+        </label>
         <select
           id="guests"
           value={guests}
@@ -54,12 +60,16 @@ export function BookingBar({ className }: { className?: string }) {
           className="h-12 rounded-xl border bg-background px-3 outline-none focus:ring-2 focus:ring-primary"
         >
           {Array.from({ length: 6 }, (_, i) => i + 1).map((n) => (
-            <option key={n} value={n}>{n} {n === 1 ? "Guest" : "Guests"}</option>
+            <option key={n} value={n}>
+              {n} {n === 1 ? "Guest" : "Guests"}
+            </option>
           ))}
         </select>
       </div>
       <div className="grid gap-1">
-        <label className="text-xs text-muted-foreground" htmlFor="promo">Promo Code</label>
+        <label className="text-xs text-muted-foreground" htmlFor="promo">
+          Promo Code
+        </label>
         <input
           id="promo"
           type="text"

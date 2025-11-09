@@ -10,17 +10,48 @@ interface Booking {
 }
 
 const seed: Booking[] = [
-  { id: "B-101", guest: "Ava Thompson", room: "Deluxe King", checkIn: "2025-11-09", checkOut: "2025-11-12", status: "in-house" },
-  { id: "B-102", guest: "Liam Carter", room: "Signature Suite", checkIn: "2025-11-07", checkOut: "2025-11-10", status: "checked-in" },
-  { id: "B-103", guest: "Mia Patel", room: "Superior Twin", checkIn: "2025-11-12", checkOut: "2025-11-14", status: "upcoming" },
-  { id: "B-104", guest: "Noah Kim", room: "Superior Twin", checkIn: "2025-11-05", checkOut: "2025-11-07", status: "checked-out" },
+  {
+    id: "B-101",
+    guest: "Ava Thompson",
+    room: "Deluxe King",
+    checkIn: "2025-11-09",
+    checkOut: "2025-11-12",
+    status: "in-house",
+  },
+  {
+    id: "B-102",
+    guest: "Liam Carter",
+    room: "Signature Suite",
+    checkIn: "2025-11-07",
+    checkOut: "2025-11-10",
+    status: "checked-in",
+  },
+  {
+    id: "B-103",
+    guest: "Mia Patel",
+    room: "Superior Twin",
+    checkIn: "2025-11-12",
+    checkOut: "2025-11-14",
+    status: "upcoming",
+  },
+  {
+    id: "B-104",
+    guest: "Noah Kim",
+    room: "Superior Twin",
+    checkIn: "2025-11-05",
+    checkOut: "2025-11-07",
+    status: "checked-out",
+  },
 ];
 
 export default function Admin() {
   const [query, setQuery] = useState("");
   const data = useMemo(() => {
     return seed.filter((b) =>
-      [b.id, b.guest, b.room, b.status].join(" ").toLowerCase().includes(query.toLowerCase())
+      [b.id, b.guest, b.room, b.status]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.toLowerCase()),
     );
   }, [query]);
 
@@ -28,7 +59,9 @@ export default function Admin() {
     <div className="pt-20">
       <div className="container py-8">
         <h1 className="font-serif text-3xl">Admin · Booking Overview</h1>
-        <p className="mt-2 text-muted-foreground">Track check-ins, check-outs, and in-house guests.</p>
+        <p className="mt-2 text-muted-foreground">
+          Track check-ins, check-outs, and in-house guests.
+        </p>
 
         <div className="mt-6 flex items-center justify-between gap-4">
           <input
@@ -37,7 +70,9 @@ export default function Admin() {
             placeholder="Search bookings..."
             className="h-11 w-full max-w-sm rounded-xl border bg-background px-3 outline-none focus:ring-2 focus:ring-primary"
           />
-          <span className="text-sm text-muted-foreground">{data.length} results</span>
+          <span className="text-sm text-muted-foreground">
+            {data.length} results
+          </span>
         </div>
 
         <div className="mt-6 overflow-x-auto rounded-xl border">
@@ -61,12 +96,17 @@ export default function Admin() {
                   <td className="px-4 py-3">{b.checkIn}</td>
                   <td className="px-4 py-3">{b.checkOut}</td>
                   <td className="px-4 py-3">
-                    <span className={
-                      b.status === "in-house" ? "rounded-full bg-emerald-100 text-emerald-700 px-2 py-1 text-xs" :
-                      b.status === "checked-in" ? "rounded-full bg-blue-100 text-blue-700 px-2 py-1 text-xs" :
-                      b.status === "checked-out" ? "rounded-full bg-gray-200 text-gray-700 px-2 py-1 text-xs" :
-                      "rounded-full bg-amber-100 text-amber-700 px-2 py-1 text-xs"
-                    }>
+                    <span
+                      className={
+                        b.status === "in-house"
+                          ? "rounded-full bg-emerald-100 text-emerald-700 px-2 py-1 text-xs"
+                          : b.status === "checked-in"
+                            ? "rounded-full bg-blue-100 text-blue-700 px-2 py-1 text-xs"
+                            : b.status === "checked-out"
+                              ? "rounded-full bg-gray-200 text-gray-700 px-2 py-1 text-xs"
+                              : "rounded-full bg-amber-100 text-amber-700 px-2 py-1 text-xs"
+                      }
+                    >
                       {b.status}
                     </span>
                   </td>
