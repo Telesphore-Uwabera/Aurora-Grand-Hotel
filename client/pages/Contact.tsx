@@ -6,7 +6,10 @@ export default function Contact() {
       <div className="container py-12 grid gap-8 md:grid-cols-2 items-start">
         <div>
           <h1 className="font-serif text-3xl">Contact & Location</h1>
-          <p className="mt-2 text-muted-foreground max-w-xl">We're here to help—reach out for bookings, events, or special requests. Our concierge team is available 24/7.</p>
+          <p className="mt-2 text-muted-foreground max-w-xl">
+            We're here to help—reach out for bookings, events, or special
+            requests. Our concierge team is available 24/7.
+          </p>
 
           <div className="mt-6 grid gap-4">
             <div className="rounded-xl border bg-card p-4">
@@ -25,7 +28,11 @@ export default function Contact() {
         </div>
 
         <div className="rounded-2xl overflow-hidden border">
-          <ImageWithFallback src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2069&auto=format&fit=crop" alt="Map" className="h-full w-full object-cover" />
+          <ImageWithFallback
+            src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2069&auto=format&fit=crop"
+            alt="Map"
+            className="h-full w-full object-cover"
+          />
         </div>
       </div>
     </div>
