@@ -109,7 +109,7 @@ export default function Layout() {
       </main>
 
       <footer className="border-t bg-card/50">
-        <div className="container grid gap-8 py-12 md:grid-cols-4">
+        <div className="container grid gap-8 py-12 md:grid-cols-5">
           <div>
             <div className="flex items-center gap-3 font-serif text-lg">
               <div className="h-10 w-10 rounded-full bg-primary grid place-items-center text-primary-foreground font-bold">
