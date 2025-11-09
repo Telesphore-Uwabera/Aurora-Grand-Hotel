@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import useReveal from "@/hooks/use-reveal";
 
 interface Booking {
   id: string;
@@ -46,6 +47,7 @@ const seed: Booking[] = [
 
 export default function Admin() {
   const [query, setQuery] = useState("");
+  useReveal({ stagger: 50 });
   const data = useMemo(() => {
     return seed.filter((b) =>
       [b.id, b.guest, b.room, b.status]
@@ -58,12 +60,14 @@ export default function Admin() {
   return (
     <div className="pt-20">
       <div className="container py-8">
-        <h1 className="font-serif text-3xl">Admin · Booking Overview</h1>
-        <p className="mt-2 text-muted-foreground">
-          Track check-ins, check-outs, and in-house guests.
-        </p>
+        <div className="reveal" data-reveal-order="0">
+          <h1 className="font-serif text-3xl">Admin · Booking Overview</h1>
+          <p className="mt-2 text-muted-foreground">
+            Track check-ins, check-outs, and in-house guests.
+          </p>
+        </div>
 
-        <div className="mt-6 flex items-center justify-between gap-4">
+        <div className="reveal mt-6 flex items-center justify-between gap-4" data-reveal-order="1">
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -75,7 +79,7 @@ export default function Admin() {
           </span>
         </div>
 
-        <div className="mt-6 overflow-x-auto rounded-xl border">
+        <div className="reveal mt-6 overflow-x-auto rounded-xl border" data-reveal-order="2">
           <table className="min-w-full divide-y">
             <thead className="bg-muted/50 text-left text-sm">
               <tr>
@@ -88,8 +92,12 @@ export default function Admin() {
               </tr>
             </thead>
             <tbody className="divide-y">
-              {data.map((b) => (
-                <tr key={b.id} className="hover:bg-muted/30">
+              {data.map((b, index) => (
+                <tr
+                  key={b.id}
+                  className="reveal hover:bg-muted/30"
+                  data-reveal-order={`2.${index}`}
+                >
                   <td className="px-4 py-3 font-medium">{b.id}</td>
                   <td className="px-4 py-3">{b.guest}</td>
                   <td className="px-4 py-3">{b.room}</td>

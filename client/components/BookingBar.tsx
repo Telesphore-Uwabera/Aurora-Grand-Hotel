@@ -22,6 +22,7 @@ export function BookingBar({ className }: { className?: string }) {
         "grid w-full gap-3 rounded-2xl border bg-card/70 p-4 backdrop-blur md:grid-cols-5 md:items-end reveal",
         className,
       )}
+      data-variant="scale"
     >
       <div className="grid gap-1">
         <label className="text-xs text-muted-foreground" htmlFor="checkIn">

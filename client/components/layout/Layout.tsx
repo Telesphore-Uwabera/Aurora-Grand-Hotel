@@ -6,6 +6,43 @@ export default function Layout() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const navItems = [
+    {
+      label: "Rooms",
+      to: "/rooms",
+      submenu: [
+        { label: "Deluxe King", to: "/rooms" },
+        { label: "Signature Suite", to: "/rooms" },
+        { label: "Superior Twin", to: "/rooms" },
+      ],
+    },
+    { label: "Amenities", to: "/amenities" },
+    { label: "Dining", to: "/dining" },
+    { label: "Experiences", to: "/experiences" },
+    { label: "Events", to: "/events" },
+    { label: "Reviews", to: "/reviews" },
+    { label: "Gallery", to: "/gallery" },
+    { label: "Offers", to: "/offers" },
+    { label: "Contact", to: "/contact" },
+  ];
+  const footerHotelLinks = [
+    { label: "Rooms & Suites", to: "/rooms" },
+    { label: "Spa & Wellness", to: "/amenities" },
+    { label: "Dining", to: "/dining" },
+    { label: "Experiences", to: "/experiences" },
+    { label: "Special Offers", to: "/offers" },
+  ];
+  const footerQuickLinks = [
+    { label: "Contact & Location", to: "/contact" },
+    { label: "Guest Reviews", to: "/reviews" },
+    { label: "Booking", to: "/booking" },
+    { label: "Gift Cards", to: "/" },
+    { label: "Careers", to: "/" },
+    { label: "Gallery", to: "/gallery" },
+    { label: "Meetings & Events", to: "/events" },
+  ];
+
+  const isActive = (path: string) => location.pathname === path;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -31,28 +68,46 @@ export default function Layout() {
     <div className="min-h-screen flex flex-col">
       <header
         className={cn(
-          "fixed top-0 inset-x-0 z-50 transition-colors",
+          "fixed top-0 inset-x-0 z-50 transition-[background-color,box-shadow,transform] duration-300",
           scrolled
-            ? "bg-background/90 backdrop-blur border-b"
+            ? "bg-background/95 backdrop-blur border-b shadow-lg"
             : "bg-transparent",
         )}
       >
         <div className="container">
           {/* Top utility bar */}
-          <div className="flex items-center justify-between text-xs text-muted-foreground py-2">
+          <div className="flex items-center justify-between py-2 text-xs text-muted-foreground transition-colors duration-300">
             <div className="flex items-center gap-4">
-              <div className="hidden sm:inline">📞 +1 (555) 012-3456</div>
-              <div className="hidden sm:inline">✉️ info@auroragrand.com</div>
-              <div className="hidden lg:inline">🕘 24/7 Reception</div>
+              <div className="hidden sm:inline-flex items-center gap-2 transition hover:text-primary hover:-translate-y-0.5">
+                <span aria-hidden>📞</span>
+                <span>+1 (555) 012-3456</span>
+              </div>
+              <div className="hidden sm:inline-flex items-center gap-2 transition hover:text-primary hover:-translate-y-0.5">
+                <span aria-hidden>✉️</span>
+                <span>info@auroragrand.com</span>
+              </div>
+              <div className="hidden lg:inline-flex items-center gap-2 transition hover:text-primary hover:-translate-y-0.5">
+                <span aria-hidden>🕘</span>
+                <span>24/7 Reception</span>
+              </div>
             </div>
             <div className="flex items-center gap-3">
-              <Link to="/contact" className="hover:text-primary">
+              <Link
+                to="/contact"
+                className="transition hover:text-primary hover:-translate-y-0.5"
+              >
                 Contact
               </Link>
-              <Link to="/booking" className="hover:text-primary">
+              <Link
+                to="/booking"
+                className="transition hover:text-primary hover:-translate-y-0.5"
+              >
                 Book
               </Link>
-              <Link to="/reviews" className="hover:text-primary">
+              <Link
+                to="/reviews"
+                className="transition hover:text-primary hover:-translate-y-0.5"
+              >
                 Reviews
               </Link>
             </div>
@@ -61,101 +116,94 @@ export default function Layout() {
           {/* Main header row */}
           <div className="flex items-center justify-between py-3">
             <Link to="/" className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-full bg-primary grid place-items-center text-primary-foreground font-bold">
+              <div className="h-9 w-9 rounded-full bg-primary grid place-items-center text-primary-foreground font-bold shadow-md transition-transform duration-300 hover:scale-105">
                 A
               </div>
               <div className="flex flex-col leading-tight">
-                <span className="font-serif text-lg">Aurora Grand</span>
+                <span className="font-serif text-lg tracking-wide">Aurora Grand</span>
                 <small className="text-xs text-muted-foreground">
                   Luxury Hotel
                 </small>
               </div>
             </Link>
 
-            <nav className="hidden md:flex items-center gap-6 text-sm">
-              <div className="relative group">
-                <Link
-                  to="/rooms"
-                  className={cn(
-                    "hover:text-primary",
-                    location.pathname === "/rooms"
-                      ? "text-primary font-semibold"
-                      : "",
-                  )}
-                >
-                  Rooms
-                </Link>
-                <div className="absolute left-0 top-full mt-2 hidden w-48 rounded-lg border bg-card p-3 group-hover:block">
+            <nav className="hidden md:flex items-center gap-1 text-sm">
+              {navItems.map((item) =>
+                item.submenu ? (
+                  <div key={item.label} className="relative group">
+                    <Link
+                      to={item.to}
+                      aria-current={isActive(item.to) ? "page" : undefined}
+                      className={cn(
+                        "group relative inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition-all duration-200",
+                        isActive(item.to)
+                          ? "text-primary"
+                          : "text-muted-foreground hover:text-primary hover:-translate-y-0.5",
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "pointer-events-none absolute inset-x-2 -bottom-1 h-0.5 rounded-full bg-primary transition-transform duration-300",
+                          isActive(item.to)
+                            ? "scale-x-100"
+                            : "origin-left scale-x-0 group-hover:scale-x-100",
+                        )}
+                      />
+                    </Link>
+                    <div className="absolute left-0 top-full mt-3 hidden w-48 rounded-2xl border bg-card/95 p-3 shadow-xl ring-1 ring-border/40 backdrop-blur group-hover:block">
+                      <div className="space-y-1">
+                        {item.submenu.map((sub) => (
+                          <Link
+                            key={sub.label}
+                            to={sub.to}
+                            className="block rounded-xl px-3 py-2 text-sm text-muted-foreground transition hover:bg-muted/40 hover:text-primary"
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
                   <Link
-                    to="/rooms"
-                    className="block py-1 text-sm hover:text-primary"
+                    key={item.label}
+                    to={item.to}
+                    aria-current={isActive(item.to) ? "page" : undefined}
+                    className={cn(
+                      "group relative inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-medium transition-all duration-200",
+                      isActive(item.to)
+                        ? "text-primary"
+                        : "text-muted-foreground hover:text-primary hover:-translate-y-0.5",
+                    )}
                   >
-                    Deluxe King
+                    <span>{item.label}</span>
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "pointer-events-none absolute inset-x-2 -bottom-1 h-0.5 rounded-full bg-primary transition-transform duration-300",
+                        isActive(item.to)
+                          ? "scale-x-100"
+                          : "origin-left scale-x-0 group-hover:scale-x-100",
+                      )}
+                    />
                   </Link>
-                  <Link
-                    to="/rooms"
-                    className="block py-1 text-sm hover:text-primary"
-                  >
-                    Signature Suite
-                  </Link>
-                  <Link
-                    to="/rooms"
-                    className="block py-1 text-sm hover:text-primary"
-                  >
-                    Superior Twin
-                  </Link>
-                </div>
-              </div>
-
-              <Link
-                to="/amenities"
-                className={cn(
-                  "hover:text-primary",
-                  location.pathname === "/amenities"
-                    ? "text-primary font-semibold"
-                    : "",
-                )}
-              >
-                Amenities
-              </Link>
-              <Link
-                to="/reviews"
-                className={cn(
-                  "hover:text-primary",
-                  location.pathname === "/reviews"
-                    ? "text-primary font-semibold"
-                    : "",
-                )}
-              >
-                Reviews
-              </Link>
-              <Link to="/offers" className="hover:text-primary">
-                Offers
-              </Link>
-              <Link
-                to="/contact"
-                className={cn(
-                  "hover:text-primary",
-                  location.pathname === "/contact"
-                    ? "text-primary font-semibold"
-                    : "",
-                )}
-              >
-                Contact
-              </Link>
+                ),
+              )}
             </nav>
 
             <div className="flex items-center gap-2">
               <Link
                 to="/booking"
-                className="hidden md:inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-primary-foreground hover:opacity-90 transition"
+                className="hidden md:inline-flex items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
               >
                 Book Now
               </Link>
               <button
                 aria-label="Toggle menu"
                 onClick={() => setOpen((s) => !s)}
-                className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border bg-card"
+                className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border bg-card transition hover:-translate-y-0.5 hover:border-primary/40"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -179,24 +227,43 @@ export default function Layout() {
         </div>
 
         {open && (
-          <div className="md:hidden border-t bg-card transition-all duration-200">
+          <div className="md:hidden border-t bg-card/95 backdrop-blur transition-all duration-200">
             <div className="container py-4">
-              <div className="flex flex-col gap-3 text-sm">
-                <Link to="/rooms" className="block">
-                  Rooms
-                </Link>
-                <Link to="/amenities" className="block">
-                  Amenities
-                </Link>
-                <Link to="/reviews" className="block">
-                  Reviews
-                </Link>
-                <Link to="/contact" className="block">
-                  Contact
-                </Link>
+              <div className="flex flex-col gap-2 text-sm">
+                {navItems.map((item) => (
+                  <div key={item.label} className="space-y-2">
+                    <Link
+                      to={item.to}
+                      className={cn(
+                        "flex items-center justify-between rounded-xl px-3 py-2 transition hover:bg-muted/60",
+                        isActive(item.to) ? "text-primary font-semibold" : "text-foreground",
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      {isActive(item.to) && (
+                        <span aria-hidden className="text-xs text-primary">
+                          Active
+                        </span>
+                      )}
+                    </Link>
+                    {item.submenu && (
+                      <div className="ml-2 grid gap-1 text-xs text-muted-foreground">
+                        {item.submenu.map((sub) => (
+                          <Link
+                            key={sub.label}
+                            to={sub.to}
+                            className="rounded-lg px-3 py-2 transition hover:bg-muted/40"
+                          >
+                            {sub.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
                 <Link
                   to="/booking"
-                  className="mt-2 inline-flex w-max items-center rounded-full bg-primary px-4 py-2 text-primary-foreground"
+                  className="mt-3 inline-flex w-max items-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
                 >
                   Book Now
                 </Link>
@@ -210,11 +277,11 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="border-t bg-card/50">
-        <div className="container grid gap-8 py-12 md:grid-cols-5">
-          <div>
+      <footer className="border-t bg-gradient-to-b from-blue-950/8 via-background to-background/95">
+        <div className="container grid gap-10 py-14 md:grid-cols-5">
+          <div className="space-y-4">
             <div className="flex items-center gap-3 font-serif text-lg">
-              <div className="h-10 w-10 rounded-full bg-primary grid place-items-center text-primary-foreground font-bold">
+              <div className="grid h-10 w-10 place-items-center rounded-full bg-primary text-primary-foreground font-bold shadow-md">
                 A
               </div>
               <div>
@@ -224,15 +291,15 @@ export default function Layout() {
                 </div>
               </div>
             </div>
-            <p className="mt-3 text-sm text-muted-foreground">
-              A modern sanctuary in the heart of the city. Timeless design,
-              exceptional service, unforgettable stays.
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              A modern sanctuary in the heart of the city. Timeless design, exceptional
+              service, unforgettable stays.
             </p>
-            <div className="mt-4 flex items-center gap-3 text-sm">
+            <div className="flex items-center gap-3 text-sm text-muted-foreground">
               <a
                 href="#"
                 aria-label="facebook"
-                className="rounded-full p-2 hover:bg-muted"
+                className="grid h-9 w-9 place-items-center rounded-full border border-transparent bg-muted/40 transition hover:-translate-y-0.5 hover:border-primary/60 hover:text-primary"
               >
                 <svg
                   width="18"
@@ -246,7 +313,7 @@ export default function Layout() {
               <a
                 href="#"
                 aria-label="instagram"
-                className="rounded-full p-2 hover:bg-muted"
+                className="grid h-9 w-9 place-items-center rounded-full border border-transparent bg-muted/40 transition hover:-translate-y-0.5 hover:border-primary/60 hover:text-primary"
               >
                 <svg
                   width="18"
@@ -261,8 +328,8 @@ export default function Layout() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-3">Contact</h4>
-            <ul className="space-y-2 text-sm">
+            <h4 className="mb-3 font-semibold text-foreground">Contact</h4>
+            <ul className="space-y-2 text-sm text-muted-foreground">
               <li>info@auroragrand.com</li>
               <li>booking@auroragrand.com</li>
               <li>admin@auroragrand.com</li>
@@ -271,74 +338,54 @@ export default function Layout() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-3">Hotel</h4>
+            <h4 className="mb-3 font-semibold text-foreground">Hotel</h4>
             <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="/rooms" className="hover:text-primary">
-                  Rooms & Suites
-                </Link>
-              </li>
-              <li>
-                <Link to="/amenities" className="hover:text-primary">
-                  Spa & Wellness
-                </Link>
-              </li>
-              <li>
-                <Link to="/offers" className="hover:text-primary">
-                  Special Offers
-                </Link>
-              </li>
+              {footerHotelLinks.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    to={item.to}
+                    className="inline-flex items-center transition hover:-translate-y-0.5 hover:text-primary"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-3">Quick Links</h4>
+            <h4 className="mb-3 font-semibold text-foreground">Quick Links</h4>
             <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="/contact" className="hover:text-primary">
-                  Contact & Location
-                </Link>
-              </li>
-              <li>
-                <Link to="/reviews" className="hover:text-primary">
-                  Guest Reviews
-                </Link>
-              </li>
-              <li>
-                <Link to="/booking" className="hover:text-primary">
-                  Booking
-                </Link>
-              </li>
-              <li>
-                <Link to="/" className="hover:text-primary">
-                  Gift Cards
-                </Link>
-              </li>
-              <li>
-                <Link to="/" className="hover:text-primary">
-                  Careers
-                </Link>
-              </li>
+              {footerQuickLinks.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    to={item.to}
+                    className="inline-flex items-center transition hover:-translate-y-0.5 hover:text-primary"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold mb-3">Newsletter</h4>
+            <h4 className="mb-3 font-semibold text-foreground">Newsletter</h4>
             <p className="text-sm text-muted-foreground">
-              Get special offers and updates
+              Get special offers and curated travel inspiration each month.
             </p>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 alert("Subscribed!");
               }}
-              className="mt-3 flex gap-2"
+              className="mt-3 flex gap-2 rounded-2xl border border-border/60 bg-background/80 p-2 shadow-sm backdrop-blur-sm"
             >
               <input
                 placeholder="Email address"
-                className="h-11 w-full rounded-xl border bg-background px-3 outline-none focus:ring-2 focus:ring-primary"
+                className="h-11 w-full rounded-xl border border-transparent bg-background px-3 outline-none transition focus:border-primary/40 focus:ring-2 focus:ring-primary/30"
               />
-              <button className="h-11 rounded-xl bg-primary px-4 text-primary-foreground">
+              <button className="h-11 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl">
                 Subscribe
               </button>
             </form>

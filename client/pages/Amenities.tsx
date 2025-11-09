@@ -1,13 +1,8 @@
 import ImageWithFallback from "@/components/ImageWithFallback";
-import { useEffect } from "react";
+import useReveal from "@/hooks/use-reveal";
 
 export default function Amenities() {
-  useEffect(() => {
-    const els = Array.from(
-      document.querySelectorAll(".reveal"),
-    ) as HTMLElement[];
-    els.forEach((el, i) => setTimeout(() => el.classList.add("show"), i * 60));
-  }, []);
+  useReveal({ stagger: 70 });
   const amenities = [
     {
       title: "Rooftop Pool",
@@ -34,17 +29,22 @@ export default function Amenities() {
   return (
     <div className="pt-20">
       <div className="container py-12">
-        <h1 className="font-serif text-3xl">Amenities & Services</h1>
-        <p className="mt-2 text-muted-foreground max-w-xl">
-          From wellness to dining, our facilities are crafted to elevate your
-          stay.
-        </p>
+        <div className="reveal" data-reveal-order="0">
+          <h1 className="font-serif text-3xl">Amenities & Services</h1>
+          <p className="mt-2 text-muted-foreground max-w-xl">
+            From wellness to dining, our facilities are crafted to elevate your stay.
+          </p>
+        </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {amenities.map((a) => (
+        <div
+          className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 reveal"
+          data-reveal-order="1"
+        >
+          {amenities.map((a, index) => (
             <div
               key={a.title}
-              className="rounded-2xl overflow-hidden border bg-card hover:scale-105 transform transition-transform"
+              className="reveal overflow-hidden rounded-2xl border bg-card shadow-sm transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl"
+              data-reveal-order={`1.${index}`}
             >
               <div className="aspect-[4/3]">
                 <ImageWithFallback

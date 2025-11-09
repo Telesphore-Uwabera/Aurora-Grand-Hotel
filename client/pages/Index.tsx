@@ -1,22 +1,11 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { BookingBar } from "@/components/BookingBar";
 import { RoomCard } from "@/components/RoomCard";
 import ImageWithFallback from "@/components/ImageWithFallback";
+import useReveal from "@/hooks/use-reveal";
 
 export default function Index() {
-  useEffect(() => {
-    // Preload hero image for smooth appearance
-    const img = new Image();
-    img.src =
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2070&auto=format&fit=crop";
-
-    // Reveal elements with `.reveal` class in a staggered way
-    const els = Array.from(
-      document.querySelectorAll(".reveal"),
-    ) as HTMLElement[];
-    els.forEach((el, i) => setTimeout(() => el.classList.add("show"), i * 80));
-  }, []);
+  useReveal({ stagger: 90 });
 
   return (
     <div className="pt-16">
@@ -28,12 +17,12 @@ export default function Index() {
             alt="Luxury hotel lobby with modern design"
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-background" />
+          <div className="absolute inset-0 bg-gradient-to-b from-blue-950/80 via-blue-900/50 to-background" />
         </div>
 
         <div className="relative">
           <div className="container grid min-h-[70vh] items-end pb-8 md:min-h-[78vh]">
-            <div className="max-w-2xl text-white reveal">
+            <div className="max-w-2xl text-white reveal" data-reveal-order="0">
               <p className="text-sm uppercase tracking-[0.25em] text-white/80">
                 City • Luxury • Comfort
               </p>
@@ -64,14 +53,18 @@ export default function Index() {
         </div>
 
         <div id="booking" className="container -mt-10 md:-mt-14">
-          <div className="reveal">
+          <div className="reveal" data-reveal-order="3">
             <BookingBar />
           </div>
         </div>
       </section>
 
       {/* Rooms */}
-      <section id="rooms" className="container py-16 md:py-24 reveal">
+      <section
+        id="rooms"
+        className="container py-16 md:py-24 reveal"
+        data-reveal-order="4"
+      >
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="font-serif text-3xl md:text-4xl">Rooms & Suites</h2>
@@ -82,7 +75,7 @@ export default function Index() {
           </div>
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 reveal" data-reveal-order="5">
           <RoomCard
             image="https://images.unsplash.com/photo-1501117716987-c8e2a3a67cc1?q=80&w=1935&auto=format&fit=crop"
             title="Deluxe King Room"
@@ -115,7 +108,11 @@ export default function Index() {
       </section>
 
       {/* Amenities */}
-      <section id="amenities" className="bg-muted/30 py-16 md:py-24 reveal">
+      <section
+        id="amenities"
+        className="bg-muted/30 py-16 md:py-24 reveal"
+        data-reveal-order="6"
+      >
         <div className="container">
           <h2 className="font-serif text-3xl md:text-4xl">
             Amenities & Services
@@ -140,7 +137,7 @@ export default function Index() {
             ].map((a) => (
               <div
                 key={a.title}
-                className="rounded-2xl border bg-card p-6 hover:scale-105 transform transition-transform"
+                className="rounded-2xl border bg-card p-6 hover:shadow-xl hover:-translate-y-1 transition-transform duration-300 reveal"
               >
                 <h3 className="font-semibold">{a.title}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{a.desc}</p>
@@ -151,7 +148,11 @@ export default function Index() {
       </section>
 
       {/* Reviews */}
-      <section id="reviews" className="container py-16 md:py-24 reveal">
+      <section
+        id="reviews"
+        className="container py-16 md:py-24 reveal"
+        data-reveal-order="7"
+      >
         <h2 className="font-serif text-3xl md:text-4xl">
           Reviews & Testimonials
         </h2>
@@ -175,7 +176,7 @@ export default function Index() {
           ].map((t) => (
             <figure
               key={t.author}
-              className="rounded-2xl border bg-card p-6 hover:-translate-y-1 transform transition-transform"
+              className="rounded-2xl border bg-card p-6 hover:-translate-y-1 hover:shadow-xl transition-transform duration-300 reveal"
             >
               <blockquote className="text-sm leading-relaxed">
                 “{t.text}”
@@ -189,7 +190,11 @@ export default function Index() {
       </section>
 
       {/* Offers */}
-      <section id="offers" className="bg-muted/30 py-16 md:py-24 reveal">
+      <section
+        id="offers"
+        className="bg-muted/30 py-16 md:py-24 reveal"
+        data-reveal-order="8"
+      >
         <div className="container">
           <div className="flex items-end justify-between gap-4">
             <div>
@@ -221,7 +226,7 @@ export default function Index() {
             ].map((o) => (
               <div
                 key={o.title}
-                className="overflow-hidden rounded-2xl border bg-card hover:scale-102 transform transition-transform"
+                className="overflow-hidden rounded-2xl border bg-card hover:-translate-y-1 hover:shadow-xl transition-transform duration-300 reveal"
               >
                 <div className="relative aspect-[16/9]">
                   <ImageWithFallback
@@ -252,7 +257,11 @@ export default function Index() {
       </section>
 
       {/* Contact & Local Info */}
-      <section id="contact" className="container py-16 md:py-24 reveal">
+      <section
+        id="contact"
+        className="container py-16 md:py-24 reveal"
+        data-reveal-order="9"
+      >
         <div className="grid gap-8 md:grid-cols-2">
           <div>
             <h2 className="font-serif text-3xl md:text-4xl">

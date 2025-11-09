@@ -21,6 +21,7 @@ export function RoomCard({
         "reveal overflow-hidden rounded-2xl border bg-card shadow-sm hover:shadow-md transition-shadow",
         className,
       )}
+      data-variant="scale"
     >
       <div className="relative aspect-[4/3]">
         <ImageWithFallback

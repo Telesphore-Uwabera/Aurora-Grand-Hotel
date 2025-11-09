@@ -1,14 +1,9 @@
 import { RoomCard } from "@/components/RoomCard";
 import ImageWithFallback from "@/components/ImageWithFallback";
-import { useEffect } from "react";
+import useReveal from "@/hooks/use-reveal";
 
 export default function Rooms() {
-  useEffect(() => {
-    const els = Array.from(
-      document.querySelectorAll(".reveal"),
-    ) as HTMLElement[];
-    els.forEach((el, i) => setTimeout(() => el.classList.add("show"), i * 60));
-  }, []);
+  useReveal({ stagger: 70 });
   const rooms = [
     {
       title: "Deluxe King Room",
@@ -58,7 +53,7 @@ export default function Rooms() {
   return (
     <div className="pt-20">
       <div className="container py-12">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between reveal" data-reveal-order="0">
           <div>
             <h1 className="font-serif text-3xl">Rooms & Suites</h1>
             <p className="mt-2 text-muted-foreground max-w-xl">
@@ -69,7 +64,10 @@ export default function Rooms() {
           </div>
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 reveal">
+        <div
+          className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 reveal"
+          data-reveal-order="1"
+        >
           {rooms.map((r) => (
             <RoomCard
               key={r.title}

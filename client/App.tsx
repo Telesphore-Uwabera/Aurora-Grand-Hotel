@@ -15,6 +15,11 @@ import Amenities from "./pages/Amenities";
 import Contact from "./pages/Contact";
 import Booking from "./pages/Booking";
 import Reviews from "./pages/Reviews";
+import Offers from "./pages/Offers";
+import Dining from "./pages/Dining";
+import Experiences from "./pages/Experiences";
+import Gallery from "./pages/Gallery";
+import Events from "./pages/Events";
 
 const queryClient = new QueryClient();
 
@@ -33,6 +38,11 @@ const App = () => (
             <Route path="/booking" element={<Booking />} />
             <Route path="/reviews" element={<Reviews />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/offers" element={<Offers />} />
+            <Route path="/dining" element={<Dining />} />
+            <Route path="/experiences" element={<Experiences />} />
+            <Route path="/gallery" element={<Gallery />} />
+            <Route path="/events" element={<Events />} />
           </Route>
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
