@@ -40,24 +40,15 @@ export default function Amenities() {
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {amenities.map((a) => (
-            <motion.div
-              key={a.title}
-              className="rounded-2xl overflow-hidden border bg-card"
-              whileHover={{ scale: 1.03 }}
-              transition={{ duration: 0.18 }}
-            >
+            <div key={a.title} className="rounded-2xl overflow-hidden border bg-card hover:scale-105 transform transition-transform">
               <div className="aspect-[4/3]">
-                <ImageWithFallback
-                  src={a.img}
-                  alt={a.title}
-                  className="h-full w-full object-cover"
-                />
+                <ImageWithFallback src={a.img} alt={a.title} className="h-full w-full object-cover" />
               </div>
               <div className="p-4">
                 <h3 className="font-semibold">{a.title}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{a.desc}</p>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
