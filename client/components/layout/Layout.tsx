@@ -1,7 +1,6 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
-import { motion, AnimatePresence } from "framer-motion";
 
 export default function Layout() {
   const [scrolled, setScrolled] = useState(false);
@@ -155,39 +154,19 @@ export default function Layout() {
           </div>
         </div>
 
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              className="md:hidden border-t bg-card"
-            >
+        {open && (
+            <div className="md:hidden border-t bg-card transition-all duration-200">
               <div className="container py-4">
                 <div className="flex flex-col gap-3 text-sm">
-                  <Link to="/rooms" className="block">
-                    Rooms
-                  </Link>
-                  <Link to="/amenities" className="block">
-                    Amenities
-                  </Link>
-                  <Link to="/reviews" className="block">
-                    Reviews
-                  </Link>
-                  <Link to="/contact" className="block">
-                    Contact
-                  </Link>
-                  <Link
-                    to="/booking"
-                    className="mt-2 inline-flex w-max items-center rounded-full bg-primary px-4 py-2 text-primary-foreground"
-                  >
-                    Book Now
-                  </Link>
+                  <Link to="/rooms" className="block">Rooms</Link>
+                  <Link to="/amenities" className="block">Amenities</Link>
+                  <Link to="/reviews" className="block">Reviews</Link>
+                  <Link to="/contact" className="block">Contact</Link>
+                  <Link to="/booking" className="mt-2 inline-flex w-max items-center rounded-full bg-primary px-4 py-2 text-primary-foreground">Book Now</Link>
                 </div>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+        )}
       </header>
 
       <main className="flex-1">

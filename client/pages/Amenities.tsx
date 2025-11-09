@@ -1,7 +1,11 @@
 import ImageWithFallback from "@/components/ImageWithFallback";
-import { motion } from "framer-motion";
+import { useEffect } from "react";
 
 export default function Amenities() {
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll('.reveal')) as HTMLElement[];
+    els.forEach((el, i) => setTimeout(() => el.classList.add('show'), i * 60));
+  }, []);
   const amenities = [
     {
       title: "Rooftop Pool",

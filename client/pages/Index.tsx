@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { BookingBar } from "@/components/BookingBar";
 import { RoomCard } from "@/components/RoomCard";
 import ImageWithFallback from "@/components/ImageWithFallback";
-import { motion } from "framer-motion";
 
 export default function Index() {
   useEffect(() => {

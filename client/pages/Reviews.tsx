@@ -1,5 +1,3 @@
-import { motion } from "framer-motion";
-
 const reviews = [
   {
     text: "Impeccable service and the most comfortable bed I've ever slept in.",
@@ -16,7 +14,14 @@ const reviews = [
   { text: "Fantastic location and very helpful staff.", author: "Owen P." },
 ];
 
+import { useEffect } from "react";
+
 export default function Reviews() {
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll('.reveal')) as HTMLElement[];
+    els.forEach((el, i) => setTimeout(() => el.classList.add('show'), i * 60));
+  }, []);
+
   return (
     <div className="pt-20">
       <div className="container py-12">

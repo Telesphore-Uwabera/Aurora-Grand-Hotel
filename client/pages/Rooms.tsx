@@ -1,8 +1,12 @@
 import { RoomCard } from "@/components/RoomCard";
 import ImageWithFallback from "@/components/ImageWithFallback";
-import { motion } from "framer-motion";
+import { useEffect } from "react";
 
 export default function Rooms() {
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll('.reveal')) as HTMLElement[];
+    els.forEach((el, i) => setTimeout(() => el.classList.add('show'), i * 60));
+  }, []);
   const rooms = [
     {
       title: "Deluxe King Room",

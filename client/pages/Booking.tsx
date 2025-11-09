@@ -1,7 +1,11 @@
 import { BookingBar } from "@/components/BookingBar";
-import { motion } from "framer-motion";
+import { useEffect } from "react";
 
 export default function Booking() {
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll('.reveal')) as HTMLElement[];
+    els.forEach((el, i) => setTimeout(() => el.classList.add('show'), i * 60));
+  }, []);
   return (
     <div className="pt-20">
       <div className="container py-12">
