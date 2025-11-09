@@ -172,24 +172,40 @@ export default function Layout() {
             <h4 className="font-semibold mb-3">Hotel</h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link to="/#rooms" className="hover:text-primary">
+                <Link to="/rooms" className="hover:text-primary">
                   Rooms & Suites
                 </Link>
               </li>
               <li>
-                <Link to="/#amenities" className="hover:text-primary">
+                <Link to="/amenities" className="hover:text-primary">
                   Spa & Wellness
                 </Link>
               </li>
               <li>
-                <Link to="/#offers" className="hover:text-primary">
+                <Link to="/offers" className="hover:text-primary">
                   Special Offers
                 </Link>
               </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold mb-3">Quick Links</h4>
+            <ul className="space-y-2 text-sm">
               <li>
-                <Link to="/admin" className="hover:text-primary">
-                  Admin
-                </Link>
+                <Link to="/contact" className="hover:text-primary">Contact & Location</Link>
+              </li>
+              <li>
+                <Link to="/reviews" className="hover:text-primary">Guest Reviews</Link>
+              </li>
+              <li>
+                <Link to="/booking" className="hover:text-primary">Booking</Link>
+              </li>
+              <li>
+                <Link to="/" className="hover:text-primary">Gift Cards</Link>
+              </li>
+              <li>
+                <Link to="/" className="hover:text-primary">Careers</Link>
               </li>
             </ul>
           </div>
