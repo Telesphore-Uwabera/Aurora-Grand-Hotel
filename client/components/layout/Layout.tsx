@@ -86,12 +86,11 @@ export default function Layout() {
             >
               <div className="container py-4">
                 <div className="flex flex-col gap-3 text-sm">
-                  <Link to="/#rooms" className="block">Rooms</Link>
-                  <Link to="/#amenities" className="block">Amenities</Link>
-                  <Link to="/#reviews" className="block">Reviews</Link>
-                  <Link to="/#offers" className="block">Offers</Link>
-                  <Link to="/#contact" className="block">Contact</Link>
-                  <Link to="/#booking" className="mt-2 inline-flex w-max items-center rounded-full bg-primary px-4 py-2 text-primary-foreground">Book Now</Link>
+                  <Link to="/rooms" className="block">Rooms</Link>
+                  <Link to="/amenities" className="block">Amenities</Link>
+                  <Link to="/reviews" className="block">Reviews</Link>
+                  <Link to="/contact" className="block">Contact</Link>
+                  <Link to="/booking" className="mt-2 inline-flex w-max items-center rounded-full bg-primary px-4 py-2 text-primary-foreground">Book Now</Link>
                 </div>
               </div>
             </motion.div>
