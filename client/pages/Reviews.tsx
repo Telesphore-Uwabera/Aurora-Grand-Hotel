@@ -25,13 +25,7 @@ export default function Reviews() {
   return (
     <div className="pt-20">
       <div className="container py-12">
-        <motion.h1
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="font-serif text-3xl"
-        >
-          Guest Reviews
-        </motion.h1>
+        <h1 className="font-serif text-3xl reveal">Guest Reviews</h1>
         <p className="mt-2 text-muted-foreground max-w-xl">
           Real stories from real guests. We value every review and use feedback
           to improve.
