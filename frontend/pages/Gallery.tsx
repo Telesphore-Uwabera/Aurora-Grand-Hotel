@@ -6,27 +6,27 @@ const gallerySections = [
     title: "Suites & Rooms",
     description: "Elegant interiors with bespoke furnishings, natural textures, and panoramic cityscapes.",
     images: [
-      "https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=2070&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1505691723518-36a9b7d6f3b9?q=80&w=2070&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1544553973-86c1bcb06e9e?q=80&w=2070&auto=format&fit=crop",
+      "https://images.pexels.com/photos/271639/pexels-photo-271639.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1066&dpr=1",
+      "https://images.pexels.com/photos/210265/pexels-photo-210265.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1066&dpr=1",
+      "https://images.pexels.com/photos/6587862/pexels-photo-6587862.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1066&dpr=1",
     ],
   },
   {
     title: "Wellness & Leisure",
     description: "Immersive spa journeys, a glass-enclosed fitness studio, and rooftop infinity pool vistas.",
     images: [
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=2070&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?q=80&w=2070&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1540204352152-16927f2c0273?q=80&w=2070&auto=format&fit=crop",
+      "https://images.pexels.com/photos/3835687/pexels-photo-3835687.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1066&dpr=1",
+      "https://images.pexels.com/photos/1122404/pexels-photo-1122404.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1066&dpr=1",
+      "https://images.pexels.com/photos/4587997/pexels-photo-4587997.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1066&dpr=1",
     ],
   },
   {
     title: "Gastronomy & Gatherings",
     description: "Signature dining rooms, ambient lounges, and bespoke setups for celebrations of every scale.",
     images: [
-      "https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=2070&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?q=80&w=2070&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1526045612212-70caf35c14df?q=80&w=2070&auto=format&fit=crop",
+      "https://images.pexels.com/photos/3298189/pexels-photo-3298189.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1066&dpr=1",
+      "https://images.pexels.com/photos/5531556/pexels-photo-5531556.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1066&dpr=1",
+      "https://images.pexels.com/photos/5563470/pexels-photo-5563470.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1066&dpr=1",
     ],
   },
 ];
@@ -36,21 +36,22 @@ export default function Gallery() {
 
   return (
     <div className="pt-20">
-      <section className="container py-16 md:py-24">
-        <div className="max-w-3xl space-y-4 reveal" data-reveal-order="0">
-          <p className="text-xs uppercase tracking-[0.32em] text-primary">
-            Gallery
-          </p>
-          <h1 className="font-serif text-4xl md:text-5xl text-foreground">
-            Visual Stories of Aurora Grand
-          </h1>
-          <p className="text-muted-foreground">
-            Explore curated moments from our hotel—captured by renowned photographers and our in-house team. Hover to reveal details and plan the stay that suits your style.
-          </p>
+      <section className="bg-gradient-to-br from-slate-50 via-white to-blue-100 py-16 md:py-24">
+        <div className="container">
+          <div className="max-w-3xl space-y-4 reveal" data-reveal-order="0">
+            <p className="text-xs uppercase tracking-[0.45em] text-blue-500">Gallery</p>
+            <h1 className="font-serif text-4xl text-slate-900 md:text-5xl">
+              Visual Stories of Aurora Grand
+            </h1>
+            <p className="text-slate-600">
+              Explore curated moments from our hotel—captured by renowned photographers and our
+              in-house team. Hover to reveal details and plan the stay that suits your style.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section className="bg-muted/40 py-16 md:py-24">
+      <section className="bg-gradient-to-br from-blue-100 via-white to-indigo-200 py-16 md:py-24">
         <div className="container space-y-16">
           {gallerySections.map((section, sectionIndex) => (
             <div
@@ -59,14 +60,14 @@ export default function Gallery() {
               data-reveal-order={sectionIndex + 1}
             >
               <div className="space-y-1">
-                <h2 className="font-serif text-3xl text-foreground">{section.title}</h2>
-                <p className="text-muted-foreground">{section.description}</p>
+                <h2 className="font-serif text-3xl text-slate-900">{section.title}</h2>
+                <p className="text-slate-600">{section.description}</p>
               </div>
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {section.images.map((image, imageIndex) => (
                   <figure
                     key={image}
-                    className="group relative overflow-hidden rounded-3xl border bg-card shadow-sm"
+                    className="group relative overflow-hidden rounded-3xl border border-indigo-200 bg-white/80 shadow-md transition hover:-translate-y-2 hover:bg-white"
                     data-reveal-order={`${sectionIndex + 1}.${imageIndex}`}
                   >
                     <ImageWithFallback
@@ -86,14 +87,14 @@ export default function Gallery() {
         </div>
       </section>
 
-      <section className="container py-16 md:py-24">
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
-          <div className="rounded-3xl border bg-card p-8 shadow-sm reveal" data-reveal-order="4">
+      <section className="bg-slate-950 py-16 md:py-24">
+        <div className="container grid gap-8 lg:grid-cols-[1.1fr_1fr]">
+          <div className="rounded-3xl border border-blue-500/30 bg-slate-900/80 p-8 text-white shadow-xl reveal" data-reveal-order="4">
             <h3 className="font-serif text-2xl">Media & Press Requests</h3>
-            <p className="mt-3 text-muted-foreground">
+            <p className="mt-3 text-slate-300">
               Access high-resolution imagery, logos, and brand guidelines through our media library. Our team is available for collaborations and editorial features.
             </p>
-            <div className="mt-5 space-y-2 text-sm text-muted-foreground">
+            <div className="mt-5 space-y-2 text-sm text-slate-300">
               <p>• Curated press kit with key visuals and hotel facts</p>
               <p>• On-location filming and photography permissions</p>
               <p>• Interviews with our leadership and culinary team</p>

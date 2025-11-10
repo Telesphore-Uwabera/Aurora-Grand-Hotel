@@ -8,7 +8,7 @@ const offers = [
     description:
       "Complimentary fourth night with breakfast for two and late checkout guaranteed.",
     image:
-      "https://images.unsplash.com/photo-1543248939-ff40856f65d4?q=80&w=2070&auto=format&fit=crop",
+      "https://images.pexels.com/photos/2026453/pexels-photo-2026453.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1066&dpr=1",
     perks: ["Daily breakfast", "Late checkout", "Welcome amenity", "Flexible dates"],
     tag: "Best Value",
   },
@@ -17,7 +17,7 @@ const offers = [
     description:
       "Tailored spa rituals, healthy dining, and guided sunrise yoga on the terrace.",
     image:
-      "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?q=80&w=2069&auto=format&fit=crop",
+      "https://images.pexels.com/photos/6621151/pexels-photo-6621151.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1066&dpr=1",
     perks: [
       "60-min signature massage",
       "Wellness tasting menu",
@@ -31,7 +31,7 @@ const offers = [
     description:
       "Culinary experiences curated by our executive chef, including a chef’s table dinner.",
     image:
-      "https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=2070&auto=format&fit=crop",
+      "https://images.pexels.com/photos/5531550/pexels-photo-5531550.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1066&dpr=1",
     perks: [
       "Chef’s table seating",
       "Wine pairing flight",
@@ -77,32 +77,32 @@ export default function Offers() {
         </div>
       </section>
 
-      <section className="container py-16 md:py-24">
-        <div className="grid gap-10">
+      <section className="bg-gradient-to-br from-amber-50 via-white to-rose-100 py-16 md:py-24">
+        <div className="container grid gap-10">
           {offers.map((offer, index) => (
             <article
               key={offer.title}
-              className="grid gap-6 overflow-hidden rounded-3xl border bg-card shadow-sm lg:grid-cols-2 reveal"
+              className="grid gap-6 overflow-hidden rounded-3xl border border-amber-200 bg-white/85 shadow-md transition hover:-translate-y-2 lg:grid-cols-[1.1fr_1.2fr] reveal"
               data-reveal-order={index + 1}
             >
-              <div className="relative">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl lg:aspect-auto lg:h-full">
                 <ImageWithFallback
                   src={offer.image}
                   alt={offer.title}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition duration-700 hover:scale-105"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-background/85 px-4 py-2 text-xs font-semibold uppercase tracking-wide">
+                <span className="absolute left-4 top-4 rounded-full bg-white/90 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-amber-700 shadow">
                   {offer.tag}
                 </span>
               </div>
-              <div className="flex flex-col justify-between gap-6 p-8">
+              <div className="flex h-full flex-col justify-center gap-6 p-8">
                 <div className="space-y-4">
-                  <h2 className="font-serif text-2xl">{offer.title}</h2>
-                  <p className="text-muted-foreground">{offer.description}</p>
-                  <ul className="grid gap-2 text-sm text-muted-foreground">
+                  <h2 className="font-serif text-2xl text-amber-900">{offer.title}</h2>
+                  <p className="text-amber-700">{offer.description}</p>
+                  <ul className="grid gap-2 text-sm text-amber-700">
                     {offer.perks.map((perk) => (
                       <li key={perk} className="flex items-start gap-2">
-                        <span className="mt-[6px] inline-block h-2 w-2 rounded-full bg-primary" />
+                        <span className="mt-[6px] inline-block h-2 w-2 rounded-full bg-amber-500" />
                         <span>{perk}</span>
                       </li>
                     ))}
@@ -111,13 +111,13 @@ export default function Offers() {
                 <div className="flex flex-wrap gap-3">
                   <Link
                     to="/booking"
-                    className="inline-flex items-center rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition"
+                    className="inline-flex items-center rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-amber-400 transition"
                   >
                     Book This Offer
                   </Link>
                   <Link
                     to="/contact"
-                    className="inline-flex items-center rounded-xl border px-5 py-2.5 text-sm hover:bg-muted transition"
+                    className="inline-flex items-center rounded-xl border border-amber-200 px-5 py-2.5 text-sm text-amber-800 hover:bg-amber-100 transition"
                   >
                     Request Details
                   </Link>
@@ -128,16 +128,19 @@ export default function Offers() {
         </div>
       </section>
 
-      <section className="bg-muted/40 py-16 md:py-24">
+      <section className="bg-slate-950 py-16 md:py-24">
         <div className="container grid gap-8 md:grid-cols-[1.1fr_1fr]">
-          <div className="reveal" data-reveal-order="4">
-            <h2 className="font-serif text-3xl">Private Celebrations</h2>
-            <p className="mt-3 text-muted-foreground">
+          <div className="reveal space-y-3 text-white" data-reveal-order="4">
+            <span className="text-xs font-semibold uppercase tracking-[0.45em] text-blue-300">
+              Tailored gatherings
+            </span>
+            <h2 className="font-serif text-3xl md:text-4xl">Private Celebrations</h2>
+            <p className="mt-3 text-slate-300">
               Celebrate milestones with bespoke décor, custom menus, and a dedicated
               planning team. From engagements to corporate retreats, every detail is
               curated around your story.
             </p>
-            <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
+            <ul className="mt-6 space-y-3 text-sm text-slate-300">
               <li>• Rooftop proposals with photographer coordination</li>
               <li>• Executive boardroom with integrated conferencing</li>
               <li>• Custom floral styling and entertainment booking</li>
@@ -145,7 +148,7 @@ export default function Offers() {
             </ul>
             <Link
               to="/events"
-              className="mt-6 inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90 transition"
+              className="mt-6 inline-flex items-center rounded-full bg-blue-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-400 transition"
             >
               Explore Event Services
             </Link>
@@ -171,11 +174,11 @@ export default function Offers() {
             ].map((item, idx) => (
               <div
                 key={item.title}
-                className="rounded-2xl border bg-card p-6 shadow-sm reveal"
+                className="rounded-2xl border border-blue-500/30 bg-slate-900/80 p-6 text-white shadow-xl reveal"
                 data-reveal-order={5 + idx}
               >
-                <h3 className="font-semibold">{item.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{item.copy}</p>
+                <h3 className="font-semibold text-white">{item.title}</h3>
+                <p className="mt-2 text-sm text-slate-300">{item.copy}</p>
               </div>
             ))}
           </div>

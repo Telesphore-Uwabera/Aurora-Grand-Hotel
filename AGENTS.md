@@ -15,18 +15,21 @@ While the starter comes with a express server, only create endpoint when strictl
 ## Project Structure
 
 ```
-client/                   # React SPA frontend
+frontend/                 # Guest-facing React SPA
 ├── pages/                # Route components (Index.tsx = home)
 ├── components/ui/        # Pre-built UI component library
-├── App.tsx                # App entry point and with SPA routing setup
-└── global.css            # TailwindCSS 3 theming and global styles
+├── App.tsx               # SPA routing entry point
+└── global.css            # TailwindCSS theming and global styles
 
-server/                   # Express API backend
+admin-panel/              # Admin dashboard views & hooks (reused by frontend)
+└── pages/                # Admin-only React routes
+
+backend/                  # Express API backend
 ├── index.ts              # Main server setup (express config + routes)
 └── routes/               # API handlers
 
-shared/                   # Types used by both client & server
-└── api.ts                # Example of how to share api interfaces
+shared/                   # Types & utilities shared by frontend/admin/backend
+└── api.ts                # Example of shared API interfaces
 ```
 
 ## Key Features
@@ -35,9 +38,10 @@ shared/                   # Types used by both client & server
 
 The routing system is powered by React Router 6:
 
-- `client/pages/Index.tsx` represents the home page.
-- Routes are defined in `client/App.tsx` using the `react-router-dom` import
-- Route files are located in the `client/pages/` directory
+- `frontend/pages/Index.tsx` represents the home page.
+- Routes are defined in `frontend/App.tsx` using the `react-router-dom` import
+- Guest route files are located in the `frontend/pages/` directory
+- Admin dashboard views live in `admin-panel/pages/` and are imported into the guest app when required
 
 For example, routes can be defined with:
 
@@ -54,8 +58,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 ### Styling System
 
 - **Primary**: TailwindCSS 3 utility classes
-- **Theme and design tokens**: Configure in `client/global.css` 
-- **UI components**: Pre-built library in `client/components/ui/`
+- **Theme and design tokens**: Configure in `frontend/global.css`
+- **UI components**: Pre-built library in `frontend/components/ui/`
 - **Utility**: `cn()` function combines `clsx` + `tailwind-merge` for conditional classes
 
 ```typescript
@@ -78,30 +82,31 @@ className={cn(
 - `GET /api/demo` - Demo endpoint  
 
 ### Shared Types
-Import consistent types in both client and server:
+Import consistent types across frontend, admin panel, and backend:
 ```typescript
 import { DemoResponse } from '@shared/api';
 ```
 
 Path aliases:
+- `@/*` - Frontend SPA
+- `@admin/*` - Admin panel code
 - `@shared/*` - Shared folder
-- `@/*` - Client folder
 
 ## Development Commands
 
 ```bash
-pnpm dev        # Start dev server (client + server)
-pnpm build      # Production build
-pnpm start      # Start production server
-pnpm typecheck  # TypeScript validation
-pnpm test          # Run Vitest tests
+npm run dev         # Start dev server (frontend + backend)
+npm run build       # Production build
+npm run start       # Start production server
+npm run typecheck   # TypeScript validation
+npm run test        # Run Vitest tests
 ```
 
 ## Adding Features
 
 ### Add new colors to the theme
 
-Open `client/global.css` and `tailwind.config.ts` and add new tailwind colors.
+Open `frontend/global.css` and `tailwind.config.ts` and add new Tailwind colors.
 
 ### New API Route
 1. **Optional**: Create a shared interface in `shared/api.ts`:
@@ -112,7 +117,7 @@ export interface MyRouteResponse {
 }
 ```
 
-2. Create a new route handler in `server/routes/my-route.ts`:
+2. Create a new route handler in `backend/routes/my-route.ts`:
 ```typescript
 import { RequestHandler } from "express";
 import { MyRouteResponse } from "@shared/api"; // Optional: for type safety
@@ -125,7 +130,7 @@ export const handleMyRoute: RequestHandler = (req, res) => {
 };
 ```
 
-3. Register the route in `server/index.ts`:
+3. Register the route in `backend/index.ts`:
 ```typescript
 import { handleMyRoute } from "./routes/my-route";
 
@@ -133,7 +138,7 @@ import { handleMyRoute } from "./routes/my-route";
 app.get("/api/my-endpoint", handleMyRoute);
 ```
 
-4. Use in React components with type safety:
+4. Use the shared types inside `frontend/` or `admin-panel/` React components with type safety:
 ```typescript
 import { MyRouteResponse } from '@shared/api'; // Optional: for type safety
 
@@ -142,22 +147,22 @@ const data: MyRouteResponse = await response.json();
 ```
 
 ### New Page Route
-1. Create component in `client/pages/MyPage.tsx`
-2. Add route in `client/App.tsx`:
+1. Create component in `frontend/pages/MyPage.tsx`
+2. Add route in `frontend/App.tsx`:
 ```typescript
 <Route path="/my-page" element={<MyPage />} />
 ```
 
 ## Production Deployment
 
-- **Standard**: `pnpm build`
+- **Standard**: `npm run build`
 - **Binary**: Self-contained executables (Linux, macOS, Windows)
 - **Cloud Deployment**: Use either Netlify or Vercel via their MCP integrations for easy deployment. Both providers work well with this starter template.
 
 ## Architecture Notes
 
 - Single-port development with Vite + Express integration
-- TypeScript throughout (client, server, shared)
+- TypeScript throughout (frontend, admin panel, backend, shared)
 - Full hot reload for rapid development
 - Production-ready with multiple deployment options
 - Comprehensive UI component library included

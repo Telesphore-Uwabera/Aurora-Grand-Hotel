@@ -1,7 +1,6 @@
 /**
- * Shared code between client and server
- * Useful to share types between client and server
- * and/or small pure JS functions that can be used on both client and server
+ * Shared code between the frontend, admin panel, and backend.
+ * Useful to share types across multiple runtimes or small pure utilities.
  */
 
 /**
