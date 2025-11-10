@@ -345,7 +345,7 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="relative mt-24 overflow-hidden border-t border-white/10 bg-slate-950 text-slate-200">
+      <footer className="relative overflow-hidden border-t border-white/10 bg-slate-950 text-slate-200">
         <div className="pointer-events-none absolute -top-32 left-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-blue-500/25 blur-3xl" />
         <div className="pointer-events-none absolute bottom-[-120px] right-[-60px] h-80 w-80 rounded-full bg-indigo-700/30 blur-[110px]" />
         <div className="pointer-events-none absolute bottom-[-100px] left-[-80px] h-64 w-64 rounded-full bg-blue-400/20 blur-3xl" />
