@@ -1,4 +1,4 @@
----
+ differences mainly in color palettes, layout structure, typography, or interactive elements---
 description: Keep component and files small
 globs:
 alwaysApply: true
