@@ -14,6 +14,10 @@ export default function Layout() {
   const [open, setOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const [hasAcceptedCookies, setHasAcceptedCookies] = useState<boolean>(() => {
+    if (typeof window === "undefined") return true;
+    return window.localStorage.getItem("aurora:cookies-consent") === "accepted";
+  });
   const location = useLocation();
   const navItems: NavLink[] = [
     { label: "Home", to: "/" },
@@ -70,6 +74,12 @@ export default function Layout() {
     { label: "Meetings & Events", to: "/events" },
   ];
 
+  const footerLegalLinks = [
+    { label: "Privacy Policy", to: "/privacy-policy" },
+    { label: "Terms & Conditions", to: "/terms-and-conditions" },
+    { label: "Cookie Policy", to: "/cookie-policy" },
+  ];
+
   const isActive = (item: NavLink) => {
     const candidates = [item.to.replace(/#.*/, ""), ...(item.match ?? [])];
     return candidates.includes(location.pathname);
@@ -94,6 +104,15 @@ export default function Layout() {
       }
     }
   }, [location.hash]);
+
+  const acceptCookies = () => {
+    try {
+      window.localStorage.setItem("aurora:cookies-consent", "accepted");
+    } catch {
+      // ignore storage errors
+    }
+    setHasAcceptedCookies(true);
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -345,6 +364,42 @@ export default function Layout() {
         <Outlet />
       </main>
 
+      {!hasAcceptedCookies && (
+        <div className="fixed inset-x-0 bottom-0 z-40">
+          <div className="container pb-6">
+            <div className="mx-auto max-w-3xl rounded-3xl border border-border/70 bg-background/95 px-5 py-4 shadow-2xl backdrop-blur">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="space-y-1 text-sm">
+                  <p className="font-semibold text-foreground">
+                    We use cookies to enhance your stay
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Aurora Grand uses essential and analytics cookies to keep the site secure,
+                    remember your preferences, and measure performance.{" "}
+                    <Link
+                      to="/cookie-policy"
+                      className="font-semibold text-primary underline-offset-4 hover:underline"
+                    >
+                      Learn more
+                    </Link>
+                    .
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={acceptCookies}
+                    className="inline-flex items-center justify-center rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-md transition hover:-translate-y-0.5 hover:shadow-lg"
+                  >
+                    Accept all cookies
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       <footer className="relative overflow-hidden border-t border-white/10 bg-slate-950 text-slate-200">
         <div className="pointer-events-none absolute -top-32 left-1/3 h-64 w-64 -translate-x-1/2 rounded-full bg-blue-500/25 blur-3xl" />
         <div className="pointer-events-none absolute bottom-[-120px] right-[-60px] h-80 w-80 rounded-full bg-indigo-700/30 blur-[110px]" />
@@ -508,15 +563,30 @@ export default function Layout() {
         </div>
 
         <div className="relative border-t border-white/10 py-6 text-center text-xs text-slate-400">
-          © {new Date().getFullYear()} Aurora Grand Hotel. All rights reserved. Designed by{" "}
-          <a
-            href="https://uwaberatelesphore.netlify.app/"
-            target="_blank"
-            rel="noreferrer"
-            className="font-semibold text-blue-300 hover:text-white"
-          >
-            Uwabera Telesphore
-          </a>
+          <div className="container flex flex-col items-center justify-between gap-3 sm:flex-row">
+            <div>
+              © {new Date().getFullYear()} Aurora Grand Hotel. All rights reserved. Designed by{" "}
+              <a
+                href="https://uwaberatelesphore.netlify.app/"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-blue-300 hover:text-white"
+              >
+                Uwabera Telesphore
+              </a>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              {footerLegalLinks.map((item) => (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  className="text-xs text-slate-400 hover:text-white"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </footer>
     </div>
