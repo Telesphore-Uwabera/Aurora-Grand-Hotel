@@ -565,15 +565,7 @@ export default function Layout() {
         <div className="relative border-t border-white/10 py-6 text-center text-xs text-slate-400">
           <div className="container flex flex-col items-center justify-between gap-3 sm:flex-row">
             <div>
-              © {new Date().getFullYear()} Aurora Grand Hotel. All rights reserved.{" "}
-              <a
-                href="https://uwaberatelesphore.netlify.app/"
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-blue-300 hover:text-white"
-              >
-                Contact developer
-              </a>
+              © {new Date().getFullYear()} Aurora Grand Hotel. All rights reserved.
             </div>
             <div className="flex flex-wrap items-center justify-center gap-4">
               {footerLegalLinks.map((item) => (
